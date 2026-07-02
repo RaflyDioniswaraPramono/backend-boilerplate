@@ -1,0 +1,47 @@
+{
+    "name": "backend",
+    "version": "0.0.1",
+    "description": "",
+    "repository": {
+        "type": "git",
+        "url": "github.com/RaflyDioniswaraPramono/inventory-management"
+    },
+    "license": "ISC",
+    "author": "RaflyDioniswaraPramono",
+    "type": "module",
+    "main": "app.js",
+    "scripts": {
+        "dev": "tsx watch src/app.ts",
+        "build": "tsc && tsc-alias",
+        "start": "node dist/app.ts",
+        "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+        "db:push": "drizzle-kit push --config=drizzle.config.ts",
+        "seed": "tsx src/infrastructure/database/seed/seeder.ts",
+        "test": "jest --detectOpenHandles"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "drizzle-orm": "^0.45.2",
+        "express": "^5.2.1",
+        "jsonwebtoken": "^9.0.3",
+        "pg": "^8.22.0",
+        "valibot": "^1.4.2"
+    },
+    "devDependencies": {
+        "@types/bcryptjs": "^2.4.6",
+        "@types/cookie-parser": "^1.4.10",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/node": "^26.0.1",
+        "@types/pg": "^8.20.0",
+        "drizzle-kit": "^0.31.10",
+        "tsc-alias": "^1.8.17",
+        "tsconfig-paths": "^4.2.0",
+        "tsx": "^4.22.4",
+        "typescript": "^6.0.3"
+    }
+}
