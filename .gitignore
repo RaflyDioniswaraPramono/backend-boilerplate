@@ -11,6 +11,9 @@ dist/
 build/
 out/
 
+# Drizzle
+drizzle
+
 # Logs
 *.log
 npm-debug.log*
