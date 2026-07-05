@@ -7,6 +7,12 @@ import { hashPassword } from '@/package/utility/bcrypt.js';
 
 dotenv.config();
 
+const ADMINISTRATOR_ROLE_NAME: string = String(process.env.ADMINISTRATOR_ROLE_NAME);
+const ADMINISTRATOR_USERNAME: string = String(process.env.ADMINISTRATOR_USERNAME);
+const ADMINISTRATOR_FULL_NAME: string = String(process.env.ADMINISTRATOR_FULL_NAME);
+const ADMINISTRATOR_PHONE_NUMBER: string = String(process.env.ADMINISTRATOR_PHONE_NUMBER);
+const ADMINISTRATOR_PASSWORD: string = String(process.env.ADMINSITRATOR_PASSWORD);
+
 async function runSeed() {
     console.log('🌱 Memulai proses seeding database...');
 
@@ -14,20 +20,20 @@ async function runSeed() {
         const [newRole] = await db
             .insert(roles)
             .values({
-                role_name: 'Super Admin',
+                role_name: ADMINISTRATOR_ROLE_NAME,
             })
-            .returning();        
+            .returning();
 
         const [newUser] = await db
             .insert(users)
             .values({
                 role_id: Number(newRole?.id),
-                full_name: 'System Administrator',
-                username: 'admin',
-                phone_number: '081234567890',
-                password: hashPassword('admin123'),
+                full_name: ADMINISTRATOR_FULL_NAME,
+                username: ADMINISTRATOR_USERNAME,
+                phone_number: ADMINISTRATOR_PHONE_NUMBER,
+                password: hashPassword(ADMINISTRATOR_PASSWORD),
             })
-            .returning();        
+            .returning();
 
         await db
             .update(roles)
